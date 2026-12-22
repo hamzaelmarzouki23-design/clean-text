@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanText — Free Online Text Formatter, Case Converter & Word Counter</title>
+  <meta name="description" content="Convert text case, remove extra spaces, count words and estimate reading time instantly in your browser. Free, fast, and private." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --panel: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --ok: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 18px 56px;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 320px;
+      resize: vertical;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 1rem;
+      line-height: 1.65;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .status {
+      color: var(--ok);
+      min-height: 1.2em;
+    }
+
+    .ad-slot {
+      margin-top: 28px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CleanText</h1>
+      <p class="subtitle">Free online text formatter, case converter, and word counter. Runs 100% locally in your browser.</p>
+    </header>
+
+    <section class="stats" aria-label="Text statistics">
+      <div class="stat"><div class="stat-label">Words</div><div class="stat-value" id="words">0</div></div>
+      <div class="stat"><div class="stat-label">Characters</div><div class="stat-value" id="chars">0</div></div>
+      <div class="stat"><div class="stat-label">No Spaces</div><div class="stat-value" id="charsNoSpace">0</div></div>
+      <div class="stat"><div class="stat-label">Lines</div><div class="stat-value" id="lines">0</div></div>
+      <div class="stat"><div class="stat-label">Read Time</div><div class="stat-value" id="readTime">0 min</div></div>
+    </section>
+
+    <section class="toolbar" aria-label="Formatting actions">
+      <button type="button" data-action="upper">UPPERCASE</button>
+      <button type="button" data-action="lower">lowercase</button>
+      <button type="button" data-action="title">Title Case</button>
+      <button type="button" data-action="sentence">Sentence case</button>
+      <button type="button" data-action="clean">Clean Spaces</button>
+      <button type="button" data-action="dedupe">Remove Duplicate Lines</button>
+      <button type="button" class="primary" id="copyBtn">Copy Result</button>
+      <button type="button" id="clearBtn">Clear</button>
+    </section>
+
+    <textarea id="editor" placeholder="Paste or type your text here..."></textarea>
+
+    <div class="footer-bar">
+      <div class="status" id="status"></div>
+      <div>Privacy-first: nothing is uploaded to any server.</div>
+    </div>
+
+    <!-- Reserve this slot for AdSense / display ads after publishing and approval -->
+    <div class="ad-slot">Ad Slot (Placeholder — add AdSense / display script after live deployment)</div>
+  </div>
+
+  <script>
+    const editor = document.getElementById('editor');
+    const statusEl = document.getElementById('status');
+
+    const els = {
+      words: document.getElementById('words'),
+      chars: document.getElementById('chars'),
+      charsNoSpace: document.getElementById('charsNoSpace'),
+      lines: document.getElementById('lines'),
+      readTime: document.getElementById('readTime')
+    };
+
+    function updateStats() {
+      const text = editor.value;
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const chars = text.length;
+      const charsNoSpace = text.replace(/\s/g, '').length;
+      const lines = text ? text.split(/\r\n|\r|\n/).length : 0;
+      const minutes = words === 0 ? 0 : Math.max(1, Math.ceil(words / 200));
+
+      els.words.textContent = words;
+      els.chars.textContent = chars;
+      els.charsNoSpace.textContent = charsNoSpace;
+      els.lines.textContent = lines;
+      els.readTime.textContent = `${minutes} min`;
+    }
+
+    function setStatus(msg) {
+      statusEl.textContent = msg;
+      clearTimeout(setStatus._t);
+      setStatus._t = setTimeout(() => { statusEl.textContent = ''; }, 2000);
+    }
+
+    function toTitleCase(str) {
+      return str.toLowerCase().replace(/\b([a-z])/g, (m, c) => c.toUpperCase());
+    }
+
+    function toSentenceCase(str) {
+      return str.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, (m) => m.toUpperCase());
+    }
+
+    document.querySelectorAll('button[data-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        let text = editor.value;
+        if (!text) return;
+
+        if (action === 'upper') text = text.toUpperCase();
+        if (action === 'lower') text = text.toLowerCase();
+        if (action === 'title') text = toTitleCase(text);
+        if (action === 'sentence') text = toSentenceCase(text);
+        if (action === 'clean') {
+          text = text
+            .replace(/[ \t]+/g, ' ')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+        }
+        if (action === 'dedupe') {
+          const seen = new Set();
+          text = text
+            .split(/\r\n|\r|\n/)
+            .filter((line) => {
+              const key = line.trim();
+              if (seen.has(key)) return false;
+              seen.add(key);
+              return true;
+            })
+            .join('\n');
+        }
+
+        editor.value = text;
+        updateStats();
+        setStatus('Updated');
+      });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!editor.value) return;
+      try {
+        await navigator.clipboard.writeText(editor.value);
+        setStatus('Copied to clipboard');
+      } catch {
+        setStatus('Select and copy manually');
+      }
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      editor.value = '';
+      updateStats();
+      setStatus('Cleared');
+    });
+
+    editor.addEventListener('input', updateStats);
+    updateStats();
+  </script>
+</body>
+</html>
