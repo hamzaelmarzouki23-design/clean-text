@@ -28,25 +28,10 @@
       line-height: 1.5;
     }
 
-    .page-shell {
-      max-width: 1220px;
+    .container {
+      max-width: 960px;
       margin: 0 auto;
       padding: 32px 18px 56px;
-      display: grid;
-      grid-template-columns: minmax(0, 960px) 200px;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 1120px) {
-      .page-shell {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 960px;
-      }
-    }
-
-    .container {
-      min-width: 0;
     }
 
     header {
@@ -159,47 +144,8 @@
       min-height: 1.2em;
     }
 
-    .ad-box {
-      margin-top: 22px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow-x: auto;
-    }
-
-    .ad-sidebar {
-      margin-top: 84px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 326px;
-    }
-
-    @media (max-width: 1120px) {
-      .ad-sidebar {
-        margin-top: 20px;
-        min-height: auto;
-      }
-    }
-
-    .ad-native {
-      margin-top: 24px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
     footer {
-      margin-top: 24px;
+      margin-top: 32px;
       text-align: center;
       font-size: 0.85rem;
       color: #94a3b8;
@@ -213,79 +159,43 @@
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <main class="container">
-      <header>
-        <h1>CleanText</h1>
-        <p class="subtitle">Free online text formatter, case converter, and word counter. Runs 100% locally in your browser.</p>
-      </header>
+  <main class="container">
+    <header>
+      <h1>CleanText</h1>
+      <p class="subtitle">Free online text formatter, case converter, and word counter. Runs 100% locally in your browser.</p>
+    </header>
 
-      <section class="stats" aria-label="Text statistics">
-        <div class="stat"><div class="stat-label">Words</div><div class="stat-value" id="words">0</div></div>
-        <div class="stat"><div class="stat-label">Characters</div><div class="stat-value" id="chars">0</div></div>
-        <div class="stat"><div class="stat-label">No Spaces</div><div class="stat-value" id="charsNoSpace">0</div></div>
-        <div class="stat"><div class="stat-label">Lines</div><div class="stat-value" id="lines">0</div></div>
-        <div class="stat"><div class="stat-label">Read Time</div><div class="stat-value" id="readTime">0 min</div></div>
-      </section>
+    <section class="stats" aria-label="Text statistics">
+      <div class="stat"><div class="stat-label">Words</div><div class="stat-value" id="words">0</div></div>
+      <div class="stat"><div class="stat-label">Characters</div><div class="stat-value" id="chars">0</div></div>
+      <div class="stat"><div class="stat-label">No Spaces</div><div class="stat-value" id="charsNoSpace">0</div></div>
+      <div class="stat"><div class="stat-label">Lines</div><div class="stat-value" id="lines">0</div></div>
+      <div class="stat"><div class="stat-label">Read Time</div><div class="stat-value" id="readTime">0 min</div></div>
+    </section>
 
-      <section class="toolbar" aria-label="Formatting actions">
-        <button type="button" data-action="upper">UPPERCASE</button>
-        <button type="button" data-action="lower">lowercase</button>
-        <button type="button" data-action="title">Title Case</button>
-        <button type="button" data-action="sentence">Sentence case</button>
-        <button type="button" data-action="clean">Clean Spaces</button>
-        <button type="button" data-action="dedupe">Remove Duplicate Lines</button>
-        <button type="button" class="primary" id="copyBtn">Copy Result</button>
-        <button type="button" id="clearBtn">Clear</button>
-      </section>
+    <section class="toolbar" aria-label="Formatting actions">
+      <button type="button" data-action="upper">UPPERCASE</button>
+      <button type="button" data-action="lower">lowercase</button>
+      <button type="button" data-action="title">Title Case</button>
+      <button type="button" data-action="sentence">Sentence case</button>
+      <button type="button" data-action="clean">Clean Spaces</button>
+      <button type="button" data-action="dedupe">Remove Duplicate Lines</button>
+      <button type="button" class="primary" id="copyBtn">Copy Result</button>
+      <button type="button" id="clearBtn">Clear</button>
+    </section>
 
-      <textarea id="editor" placeholder="Paste or type your text here..."></textarea>
+    <textarea id="editor" placeholder="Paste or type your text here..."></textarea>
 
-      <div class="footer-bar">
-        <div class="status" id="status"></div>
-        <div>Privacy-first: nothing is uploaded to any server.</div>
-      </div>
+    <div class="footer-bar">
+      <div class="status" id="status"></div>
+      <div>Privacy-first: nothing is uploaded to any server.</div>
+    </div>
 
-      <!-- annonce2: 468x60 -->
-      <div class="ad-box" aria-label="Banner 468x60">
-        <script>
-          var atOptions = {
-            'key' : '8ebe24c4a4ca9fce87adbed1e302916c',
-            'format' : 'iframe',
-            'height' : 60,
-            'width' : 468,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bauval.org/22/8ebe24c4a4ca9fce87adbed1e302916c"></script>
-      </div>
-
-      <!-- annonce3: Native Banner -->
-      <div class="ad-native" aria-label="Native Banner">
-        <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/e3888b2778ffccd2666b8681691bd3e3"></script>
-        <div id="container-e3888b2778ffccd2666b8681691bd3e3"></div>
-      </div>
-
-      <footer>
-        <a href="./privacy.html">Privacy Policy</a> |
-        <a href="./contact.html">Contact</a>
-      </footer>
-    </main>
-
-    <!-- annonce1: 160x300 -->
-    <aside class="ad-sidebar" aria-label="Banner 160x300">
-      <script>
-        var atOptions = {
-          'key' : 'd1e9b6e9fa06157c999a71c516c91003',
-          'format' : 'iframe',
-          'height' : 300,
-          'width' : 160,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bauval.org/22/d1e9b6e9fa06157c999a71c516c91003"></script>
-    </aside>
-  </div>
+    <footer>
+      <a href="./privacy.html">Privacy Policy</a> |
+      <a href="./contact.html">Contact</a>
+    </footer>
+  </main>
 
   <script>
     const editor = document.getElementById('editor');
@@ -383,5 +293,9 @@
     editor.addEventListener('input', updateStats);
     updateStats();
   </script>
+
+  <!-- Adsterra new scripts (adult ads disabled in dashboard) -->
+  <script data-cfasync="false" src="https://abscloud.org/1/185c27c2757add006d58b1e75b5ac235"></script>
+  <script data-cfasync="false" src="https://bauval.org/14/80f8c161428f44ad0932ea5e6a8a8597"></script>
 </body>
 </html>
